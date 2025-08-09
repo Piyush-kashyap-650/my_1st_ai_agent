@@ -7,16 +7,29 @@ from tools.final_answer import FinalAnswerTool
 
 from Gradio_UI import GradioUI
 
-# Below is an example of a tool that does nothing. Amaze us with your creativity !
+
+NASA_API_KEY = "R08fTFtOvVV8lQcazvHGYWZ3AMuPUQfQ9FXY4C8g"  
+
 @tool
-def my_custom_tool(arg1:str, arg2:int)-> str: #it's import to specify the return type
-    #Keep this format for the description / args / args description but feel free to modify the tool
-    """A tool that does nothing yet 
-    Args:
-        arg1: the first argument
-        arg2: the second argument
+def nasa_apod(date: str = None) -> dict:
     """
-    return "What magic will you build ?"
+    Fetch the Astronomy Picture of the Day (APOD) from NASA.
+    Args:
+        date (str, optional): Date in YYYY-MM-DD format. Defaults to today.
+    Returns:
+        dict: Title, date, explanation, image URL.
+    """
+    base_url = "https://api.nasa.gov/planetary/apod"
+    params = {"api_key": NASA_API_KEY}
+    if date:
+        params["date"] = date
+
+    response = requests.get(base_url, params=params)
+    if response.status_code != 200:
+        return {"error": f"Failed to fetch APOD. Status: {response.status_code}"}
+
+    return response.json()
+
 
 @tool
 def get_current_time_in_timezone(timezone: str) -> str:
@@ -55,7 +68,7 @@ with open("prompts.yaml", 'r') as stream:
     
 agent = CodeAgent(
     model=model,
-    tools=[final_answer], ## add your tools here (don't remove final answer)
+    tools=[final_answer, nasa_apod, get_current_time_in_timezone],
     max_steps=6,
     verbosity_level=1,
     grammar=None,
