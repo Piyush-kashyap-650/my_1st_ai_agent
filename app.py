@@ -62,13 +62,14 @@ custom_role_conversions=None,
 
 # Import tool from Hub
 image_generation_tool = load_tool("agents-course/text-to-image", trust_remote_code=True)
+duckduckgo_search_tool = DuckDuckGoSearchTool()
 
 with open("prompts.yaml", 'r') as stream:
     prompt_templates = yaml.safe_load(stream)
     
 agent = CodeAgent(
     model=model,
-    tools=[final_answer, nasa_apod, get_current_time_in_timezone],
+    tools=[final_answer, nasa_apod, get_current_time_in_timezone, duckduckgo_search_tool, image_generation_tool],
     max_steps=6,
     verbosity_level=1,
     grammar=None,
