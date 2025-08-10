@@ -9,17 +9,13 @@ from Gradio_UI import GradioUI
 
 import os
 
-# You can remove the langchain import since we're not using it
-# from langchain_community.tools.nasa.astronomy_picture_of_the_day import NasaApodTool
+
 
 # Retrieve the API key from the environment variables
 nasa_api_key = os.environ.get("APOD_API_KEY")
 
-# Create a variable named NASA_API_KEY that your tool can use
 NASA_API_KEY = nasa_api_key
 
-# We can remove this line as well
-# nasa_apod_tool = NasaApodTool(nasa_api_key)
 
 @tool
 def nasa_apod(date: str = None) -> dict:
