@@ -82,4 +82,3 @@ agent = CodeAgent(
 
 GradioUI(agent).launch()
 
-what more tool can i provide my model?
