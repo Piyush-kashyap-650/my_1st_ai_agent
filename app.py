@@ -8,7 +8,7 @@ from tools.final_answer import FinalAnswerTool
 from Gradio_UI import GradioUI
 
 
-NASA_API_KEY = "R08fTFtOvVV8lQcazvHGYWZ3AMuPUQfQ9FXY4C8g"  
+apod_key = os.environ.get("APOD_API_KEY") 
 
 @tool
 def nasa_apod(date: str = None) -> dict:
